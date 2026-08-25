@@ -166,7 +166,7 @@
       const details = getEl('#book-details', form)?.value?.trim() || 'N/A';
 
       const briefText = 
-`👑 DEMON KITTY — INQUIRY BRIEF
+`DEMON KITTY — INQUIRY BRIEF
 • Submissive Moniker: ${name}
 • Handle / Contact: ${contact}
 • Desired Experience: ${service}
