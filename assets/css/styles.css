@@ -1585,3 +1585,102 @@ ul, ol {
     text-align: left;
   }
 }
+
+/* ---- Touch-first fallback -------------------------------------------------
+   Some phones using "Request Desktop Website" report a desktop CSS viewport.
+   Input capability still identifies the real context, so keep the experience
+   single-column and centered for coarse-pointer screens up to tablet width. */
+@media (pointer: coarse) and (max-width: 1100px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .site-header__inner {
+    height: auto;
+    min-height: 64px;
+    padding: max(12px, env(safe-area-inset-top)) 20px 12px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle-btn {
+    display: flex;
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-header__right {
+    gap: 10px;
+  }
+
+  .header-cta {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 0.7rem;
+  }
+
+  .container,
+  .container-narrow,
+  .container-hero {
+    min-width: 0;
+    padding-inline: 20px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 108px;
+    padding-bottom: 56px;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .hero__content {
+    min-width: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__eyebrow-row,
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__desc {
+    max-width: 34ch;
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    min-height: 48px;
+  }
+
+  .hero__media-wrapper {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .hero__media-frame {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+
+  .motto-card,
+  .booking-card {
+    min-width: 0;
+    padding-inline: 24px;
+  }
+
+  .nav-drawer__panel {
+    padding-top: max(28px, env(safe-area-inset-top));
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
